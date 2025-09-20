@@ -12,15 +12,19 @@ function typeWriter() {
 }
 typeWriter();
 
-// Navegación activa al hacer scroll
+// Navegación activa al hacer scroll - MEJORADO
 const sections = document.querySelectorAll('section');
 const navLinks = document.querySelectorAll('.nav-link');
 
 window.addEventListener('scroll', () => {
   let current = '';
+  const scrollPosition = window.scrollY + 100; // Ajuste para mejor detección
+  
   sections.forEach(section => {
-    const sectionTop = section.offsetTop - 70;
-    if (pageYOffset >= sectionTop) {
+    const sectionTop = section.offsetTop;
+    const sectionHeight = section.offsetHeight;
+    
+    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
       current = section.getAttribute('id');
     }
   });
@@ -30,6 +34,33 @@ window.addEventListener('scroll', () => {
     if (link.getAttribute('href') === '#' + current) {
       link.classList.add('active');
     }
+  });
+});
+
+// Menú hamburguesa
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('nav-menu');
+
+hamburger.addEventListener('click', () => {
+  navMenu.classList.toggle('active');
+  // Cambiar icono al estado de menú abierto/cerrado
+  const icon = hamburger.querySelector('i');
+  if (navMenu.classList.contains('active')) {
+    icon.classList.remove('fa-bars');
+    icon.classList.add('fa-times');
+  } else {
+    icon.classList.remove('fa-times');
+    icon.classList.add('fa-bars');
+  }
+});
+
+// Cerrar menú al hacer clic en un enlace
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    navMenu.classList.remove('active');
+    const icon = hamburger.querySelector('i');
+    icon.classList.remove('fa-times');
+    icon.classList.add('fa-bars');
   });
 });
 

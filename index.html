@@ -5,23 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Eusebio Hilarion Aveiro Román - Portafolio</title>
   <link rel="stylesheet" href="style.css" />
+  <!-- Agregar Font Awesome para el icono -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
   <canvas id="particle-canvas"></canvas>
 
   <header>
     <nav>
-      <ul>
-        <li><a href="#inicio" class="nav-link active">Inicio</a></li>
-        <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
-        <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
-        <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
-        <li><a href="#contacto" class="nav-link">Contacto</a></li>
-      </ul>
+      <div class="nav-container">
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+          <i class="fas fa-bars"></i>
+        </button>
+        <ul id="nav-menu" class="nav-menu">
+          <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+          <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
+          <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+          <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
+          <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        </ul>
+      </div>
     </nav>
   </header>
 
   <main>
+    <!-- El resto del contenido se mantiene igual -->
     <section id="inicio" class="section">
       <h1 id="typed-title" aria-label="Eusebio Hilarion Aveiro Román"></h1>
       <p class="profession">Programador Python & Desarrollo Web</p>
